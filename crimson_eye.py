@@ -142,11 +142,13 @@ def draw_ascii(surface, luminance, rgb):
                          (col * CELL_W, row * CELL_H))
 
 def main():
+    global screen
     start = time.perf_counter()
     running = True
     blink_start = -10.0
     manual_blink = False
     glitch_until = 0.0
+    next_blink = random.uniform(3.5, 6.0)
     smooth_mouse = [0.5, 0.5]
     fullscreen = False
 
@@ -182,8 +184,9 @@ def main():
         # Natural blink every 3.5–6 seconds, with a quick easing curve.
         if now - blink_start > 0.22 and manual_blink:
             manual_blink = False
-        if not manual_blink and now - blink_start > random.uniform(3.5, 6.0):
+        if not manual_blink and now - blink_start > next_blink:
             blink_start = now
+            next_blink = random.uniform(3.5, 6.0)
         blink_age = now - blink_start
         blink = 1.0
         if blink_age < 0.12:
